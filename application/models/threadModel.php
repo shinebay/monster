@@ -306,6 +306,8 @@ class threadModel extends Model {
      * @param   char    $segment
      */
     public function getSearchThreadIds($segment,$last_id,$direction){
+        $segment=$this->mysql->escape_string($segment);
+        $last_id=intval($last_id);
         if($direction==1){
             $result=$this->mysql->table('thread')->query('SELECT thread_id FROM `'.$this->config['db']['db_prefix'].'thread` WHERE MATCH (thread_keywords) AGAINST ("'.$segment.' IN BOOLEAN MODE") AND thread_id>'.$last_id.' ORDER BY `thread_id` ASC LIMIT '.($this->config['thread_per_page']+1));
         }else{
